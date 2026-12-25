@@ -124,6 +124,7 @@ $$('[data-demo]').forEach(n=>{n.replaceChildren();demos[n.dataset.demo](n)});
 
 /* ---- project filters ---- */
 $$('[data-f]').forEach(b=>b.onclick=()=>{$$('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.proj').forEach(p=>p.hidden=b.dataset.f!=='all'&&!p.dataset.cat.split(' ').includes(b.dataset.f))});
+const pickCat=()=>{const b=$('[data-f="'+location.hash.slice(1).replace(/\W/g,'')+'"]');if(b)b.click()};if($('[data-f]')){pickCat();addEventListener('hashchange',pickCat)}
 
 /* ---- project brief ---- */
 const brief=$('#brief');
@@ -145,6 +146,9 @@ const QA=[
  [/fuel|station|pump|tank|dip|petrol|diesel|nozzle/,'Fuel TrackPro reconciles every pump and tank daily across all your stations, and alerts you when litres go missing.','Try the live demo','systems.html#fuel'],
  [/attend|clock|staff|late|hr\b|shift|buddy/,'Smart Attendance checks location, device and time at clock-in, then sends HR a daily summary.','Try the live demo','systems.html#attendance'],
  [/fleet|truck|gps|track|telemat|driver|vehicle|deliver|logistic/,'We handle GPS tracking, overspeed and trip analysis, driver output, fuel and maintenance for fleets.','Try the live demo','systems.html#fleet'],
+ [/\berp\b|inventory|stock|account|invoice|\bpos\b|point of sale/,'We’ve built an ERP for an oil and gas company, point-of-sale systems for shops, and invoicing tools.','See ERP and operations work','projects.html#erp'],
+ [/e-?commerce|online (shop|store)|sell online/,'We build online shops with cart, checkout and an owner’s side. One of ours lets customers save towards a package.','See e-commerce work','projects.html#shop'],
+ [/airtime|data plan|payment|wallet|ajo\b|esusu|saving/,'479Pay is our own airtime and data platform, with wallets and scheduled top-ups.','See payment projects','projects.html#pay'],
  [/propert|estate|rent|tenant|landlord/,'479Property+ is our property management and revenue tracking platform, now in development.','See 479Property+','systems.html#property'],
  [/pric|cost|how much|charge|fee|quote|budget|expens/,'It depends on the scope, so we don’t list figures here. Send a short brief and we’ll reply with a proposal for your project.','Write a brief','contact.html'],
  [/website|web ?site|e-?commerce|landing|shop/,'We design and hand-build company sites, online shops and landing pages that load fast on phones.','Website development','services.html#web'],
